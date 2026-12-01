@@ -15,13 +15,15 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const hasClerk = Boolean(process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY);
+
   return (
     <html
       lang="en"
       className={`${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-gradient-to-br from-[#0a0f2c] to-[#1a2745] text-gray-100" >
-        {children}
+        {hasClerk ? <ClerkProvider>{children}</ClerkProvider> : children}
       </body>
     </html>
   );
