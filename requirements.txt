@@ -1,0 +1,11 @@
+streamlit
+langchain
+langchain-core
+langchain-openai
+langchain-groq
+langchain-mistralai
+langchain-ollama
+python-dotenv
+pydantic
+langchain-google-genai
+reportlab
