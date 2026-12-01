@@ -293,15 +293,16 @@ export const CoralDashesCoverLetter = ({ data, color }: { data: CoverLetterData;
 
 export const SlateGeometricResume = ({ data, color }: { data: ResumeData; color?: ColorPalette }) => {
   const primary = color?.primary || '#475569';
+  const secondary = color?.secondary || '#64748b';
   const styles = StyleSheet.create({
     page: { flexDirection: 'row', fontFamily: 'Helvetica', backgroundColor: '#f8fafc' },
-    leftCol: { width: '30%', backgroundColor: color.primary, padding: 25, color: '#ffffff' },
+    leftCol: { width: '30%', backgroundColor: primary, padding: 25, color: '#ffffff' },
     rightCol: { width: '70%', padding: 30 },
-    name: { fontSize: 24, fontWeight: 'bold', color: color.primary, marginBottom: 5 },
-    title: { fontSize: 13, color: color.secondary, marginBottom: 30 },
+    name: { fontSize: 24, fontWeight: 'bold', color: primary, marginBottom: 5 },
+    title: { fontSize: 13, color: secondary, marginBottom: 30 },
     photoCircle: { width: 100, height: 100, borderRadius: 50, backgroundColor: 'rgba(255,255,255,0.2)', marginBottom: 20, alignSelf: 'center' },
-    sectionHeaderWhite: { backgroundColor: '#ffffff', padding: 8, paddingLeft: 12, marginBottom: 15, borderLeftWidth: 4, borderLeftColor: color.primary },
-    sectionHeaderWhiteText: { fontSize: 12, fontWeight: 'bold', color: color.primary, textTransform: 'uppercase' },
+    sectionHeaderWhite: { backgroundColor: '#ffffff', padding: 8, paddingLeft: 12, marginBottom: 15, borderLeftWidth: 4, borderLeftColor: primary },
+    sectionHeaderWhiteText: { fontSize: 12, fontWeight: 'bold', color: primary, textTransform: 'uppercase' },
     leftSectionTitle: { fontSize: 12, fontWeight: 'bold', color: '#ffffff', textTransform: 'uppercase', marginBottom: 15, borderBottomWidth: 1, borderBottomColor: 'rgba(255,255,255,0.3)', paddingBottom: 5 },
     textLeft: { fontSize: 9, color: 'rgba(255,255,255,0.9)', marginBottom: 8, lineHeight: 1.4 },
     textRight: { fontSize: 10, color: '#334155', marginBottom: 5, lineHeight: 1.5 },
