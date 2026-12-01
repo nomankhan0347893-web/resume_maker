@@ -1,24 +1,59 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
-    "app": {
-      "root": ".",
-      "runtime": "python"
-    },
     "frontend": {
       "root": "frontend",
-      "framework": "nextjs"
+      "framework": "nextjs",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "backend",
+          "format": "url",
+          "env": "BACKEND_URL"
+        }
+      ]
     },
-    "frontend_old": {
-      "root": "frontend_old",
-      "framework": "nextjs"
+    "backend": {
+      "root": ".",
+      "framework": "fastapi",
+      "entrypoint": "main:app"
     }
   },
   "rewrites": [
     {
+      "source": "/api/generate-resume",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/api/ats-score",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/api/export-pdf",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/docs",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
+      "source": "/openapi.json",
+      "destination": {
+        "service": "backend"
+      }
+    },
+    {
       "source": "/(.*)",
       "destination": {
-        "service": "app"
+        "service": "frontend"
       }
     }
   ]
